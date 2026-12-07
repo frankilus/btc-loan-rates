@@ -25,14 +25,14 @@
       "date": "2026-11-13",
       "lenderId": "strike",
       "type": "baseline",
-      "summary": "Baseline: under $250K standard term loan, 10.50% APR monthly or 11.25% APR at maturity. 0% origination. Size-tiered down to 7.49% APR at $5M\u2013$10M monthly. Line of credit variable 11.25% APR. Liquidation at 85% LTV.",
+      "summary": "Baseline: under $250K standard term loan, 10.50% APR monthly or 11.25% APR at maturity. 0% origination. Size-tiered down to 7.49% APR at $5M–$10M monthly. Line of credit variable 11.25% APR. Liquidation at 85% LTV.",
       "source": "https://strike.me/support/what-are-the-interest-rates-for-borrowing-against-bitcoin/"
     },
     {
       "date": "2026-11-13",
       "lenderId": "ledn",
       "type": "baseline",
-      "summary": "Baseline: current product-page APR tiers \u2014 10.99% under $250K, 10.49% at $250K\u2013, 9.99% at $500K\u2013, 9.75% at $1M\u2013, 9.25% at $2M+. US/Canada 2% admin fee waived. Typical 50% LTV, 12 months. Liquidation at 80% LTV.",
+      "summary": "Baseline: current product-page APR tiers — 10.99% under $250K, 10.49% at $250K–, 9.99% at $500K–, 9.75% at $1M–, 9.25% at $2M+. US/Canada 2% admin fee waived. Typical 50% LTV, 12 months. Liquidation at 80% LTV.",
       "source": "https://www.ledn.io/bitcoin-backed-loans"
     },
     {
@@ -76,6 +76,27 @@
       "type": "baseline",
       "summary": "Baseline: no published rate card (lender-set). Origination 1.5% up to $300,000 (lower at larger sizes). Standard 90% LTV liquidation with a 5% fee. Standard minimum $20,000; US card loans from $500 with no origination fee.",
       "source": "https://debifi.com/faq"
+    },
+    {
+      "date": "2026-12-07",
+      "lenderId": "lava",
+      "type": "fee-change",
+      "summary": "Official liquidation FAQ now itemizes a 5% Lava liquidation fee, deducted from BTC value at the liquidation price; leftover USD after the fee and outstanding balance is deposited to the Lava USD account (collateral is not returned as BTC). Interest rates and the 2% capital charge are unchanged.",
+      "source": "https://www.lava.xyz/faq/how-do-liquidations-work"
+    },
+    {
+      "date": "2026-12-07",
+      "lenderId": "coinbase",
+      "type": "policy-change",
+      "summary": "Product page still advertises variable rates from 5.1%, a 2%/1% processing-fee schedule, and liquidation at 86% LTV with a penalty fee. The Help collateral page no longer publishes the 4.38% penalty percentage previously cited, so that figure has been removed from the lender page.",
+      "source": "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/collateral"
+    },
+    {
+      "date": "2026-12-07",
+      "lenderId": "strike",
+      "type": "rate-change",
+      "summary": "Standard term-loan and line-of-credit APRs are unchanged (under $250K: 10.50% monthly / 11.25% at maturity; line of credit variable 11.25%). The official rate page publishes volatility-proof APRs as a table, not a flat 2.95% add-on (under $250K: 14.50% monthly / 14.90% at maturity). Volatility-proof loans remain outside the default ranking.",
+      "source": "https://strike.me/support/what-are-the-interest-rates-for-borrowing-against-bitcoin/"
     }
   ]
 }

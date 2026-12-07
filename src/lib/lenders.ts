@@ -1,4 +1,4 @@
-export const LAST_UPDATED = "2026-11-13";
+export const LAST_UPDATED = "2026-12-07";
 export const SITE_NAME = "BTC Loan Rates";
 
 export const SCENARIO = {
@@ -88,7 +88,7 @@ export interface Lender {
   summary: string;
 }
 
-const A = "2026-11-13";
+const A = "2026-12-07";
 
 export const lenders: Lender[] = [
   {
@@ -281,7 +281,7 @@ export const lenders: Lender[] = [
     termsLabel: "12-month term loan; a separate revolving line of credit is also offered (variable 11.25% APR as of this check)",
     termMonthsAvailable: [12],
     originationFeeLabel: "0%",
-    otherFees: "None of origination, early repayment, late payment, or liquidation fees, per Strike’s rate page. Volatility-proof term loans add a flat 2.95% to standard APRs and cap initial LTV at 40%; they are not used in the default ranking.",
+    otherFees: "None of origination, early repayment, late payment, or liquidation fees, per Strike’s rate page. Volatility-proof term loans cap initial LTV at 40% and have higher published APRs than standard loans (under $250,000: 14.50% APR monthly or 14.90% APR at maturity; $250,000–$750,000: 14% / 14.75%; $750,000–$2,000,000: 13% / 13.50%; not offered at larger sizes). They are not used in the default ranking.",
     custodyShort: "Segregated, held by Strike Lending or a capital provider; no further rehypothecation",
     custodyDetail: "Strike says credit collateral is segregated from company funds and held in wallets or accounts by Strike Lending or one of its capital providers, and is never rehypothecated further, lent out, shorted, or transferred to any other third party. Quarterly agreed-upon procedures by FGMK LLC are published.",
     rehypothecation: "restricted",
@@ -375,7 +375,7 @@ export const lenders: Lender[] = [
     liquidationLtvPct: null,
     marginCallWindow: "Lava sends multiple notifications as LTV rises. The exact liquidation LTV is not published; the app shows a liquidation price for each draw.",
     liquidationType: "full",
-    liquidationFee: "If the liquidation price is reached, the entire line is liquidated and Lava does not return any collateral. Associated fees are mentioned but not itemized on the FAQ page reviewed.",
+    liquidationFee: "If the in-app liquidation price is reached, the entire line is liquidated in full. Collateral is not returned as BTC. Official FAQ: a 5% Lava liquidation fee is deducted from the BTC value at the liquidation price, then the outstanding balance (principal, interest, and capital charge) is repaid; any remainder is deposited to the borrower’s Lava USD account. Official example: $1,000 of BTC liquidated against an $800 balance returns $150 after a $50 fee.",
     minLoanUsd: null,
     maxLoanUsd: null,
     minLoanNote: "No public minimum was found on the interest-rate FAQ. Bespoke terms are offered above $25M.",
@@ -405,7 +405,7 @@ export const lenders: Lender[] = [
       "KYC details were not found on the pages reviewed.",
       "All-in dollars assume the 2% capital charge applies to the year-end compounded outstanding balance. Confirm the exact charge base with Lava.",
     ],
-    summary: "A revolving bitcoin line of credit with a size-tiered interest rate that is fixed for one year (8.50% under $250,000), compounded daily, plus a 2% annual capital charge on maximum outstanding. Draws start at up to 60% LTV. Full liquidation, with no collateral returned, if the in-app liquidation price is reached.",
+    summary: "A revolving bitcoin line of credit with a size-tiered interest rate that is fixed for one year (8.50% under $250,000), compounded daily, plus a 2% annual capital charge on maximum outstanding. Draws start at up to 60% LTV. If the in-app liquidation price is reached, the line is fully liquidated, a 5% liquidation fee applies, and any leftover value is returned as USD, not as BTC.",
   },
   {
     id: "coinbase",
@@ -425,7 +425,7 @@ export const lenders: Lender[] = [
     liquidationLtvPct: 86,
     marginCallWindow: "Automatic on-chain liquidation at 86% LTV. App warnings are mentioned; no separately published margin-call LTV.",
     liquidationType: "full",
-    liquidationFee: "4.38% penalty included when collateral is liquidated, per Coinbase Help. Remaining BTC is returned to the Coinbase account after the required amount is sold.",
+    liquidationFee: "Automatic liquidation at 86% LTV on the product page, with a penalty fee. Coinbase Help says the liquidation LTV varies by asset and that an additional penalty is included; as of this check, neither the product page nor the Help collateral page publishes the penalty percentage (a 4.38% figure previously cited from Help is no longer stated there). Remaining BTC is returned to the Coinbase account after the required amount is sold.",
     minLoanUsd: null,
     maxLoanUsd: 5_000_000,
     minLoanNote: "No stated minimum. You can borrow up to $5,000,000 USDC against Bitcoin. Transfer limits on Coinbase accounts still apply.",
@@ -446,15 +446,16 @@ export const lenders: Lender[] = [
       { label: "Crypto-backed loans product page", url: "https://www.coinbase.com/borrow", accessed: A },
       { label: "Loan introduction (terms, eligibility, fees)", url: "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/loan-intro", accessed: A },
       { label: "Processing fee schedule", url: "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/fee", accessed: A },
-      { label: "Collateral and 86% liquidation / 4.38% penalty", url: "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/collateral", accessed: A },
+      { label: "Collateral and liquidation (product page states 86% LTV; Help no longer publishes a penalty percentage)", url: "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/collateral", accessed: A },
     ],
     unverified: [
       "The live Morpho borrow rate changes continuously; 5.1% is the advertised floor, not today’s executable quote.",
       "Coinbase platform fee amount is not published (only shown on the loan review screen).",
       "Maximum initial LTV (as opposed to the 86% liquidation LTV) was not found on the official pages reviewed.",
       "Which exact Morpho markets Coinbase routes to is not fully disclosed.",
+      "The liquidation penalty percentage is not currently published on the official product page or Help collateral page.",
     ],
-    summary: "A USDC loan against wrapped bitcoin (cbBTC) on Morpho, with a variable market rate advertised from 5.1%, a 2% processing fee on the first $250,000 added to your debt, and automatic liquidation at 86% LTV plus a 4.38% penalty. Available in the US except New York. Because the rate floats and a platform fee may apply, 12-month all-in is an estimate only.",
+    summary: "A USDC loan against wrapped bitcoin (cbBTC) on Morpho, with a variable market rate advertised from 5.1%, a 2% processing fee on the first $250,000 added to your debt, and automatic liquidation at 86% LTV plus a penalty fee whose percentage is not currently published on official Coinbase pages. Available in the US except New York. Because the rate floats and a platform fee may apply, 12-month all-in is an estimate only.",
   },
   {
     id: "firefish",
