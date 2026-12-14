@@ -97,6 +97,13 @@
       "type": "rate-change",
       "summary": "Standard term-loan and line-of-credit APRs are unchanged (under $250K: 10.50% monthly / 11.25% at maturity; line of credit variable 11.25%). The official rate page publishes volatility-proof APRs as a table, not a flat 2.95% add-on (under $250K: 14.50% monthly / 14.90% at maturity). Volatility-proof loans remain outside the default ranking.",
       "source": "https://strike.me/support/what-are-the-interest-rates-for-borrowing-against-bitcoin/"
+    },
+    {
+      "date": "2026-12-14",
+      "lenderId": "strike",
+      "type": "policy-change",
+      "summary": "Strike’s official rate page now says currently only standard loans are available and volatility-proof loans are temporarily unavailable; the volatility-proof APR table is no longer published there. Standard term-loan and line-of-credit APRs are unchanged (under $250K: 10.50% monthly / 11.25% at maturity; line of credit variable 11.25%).",
+      "source": "https://strike.me/support/what-are-the-interest-rates-for-borrowing-against-bitcoin/"
     }
   ]
 }

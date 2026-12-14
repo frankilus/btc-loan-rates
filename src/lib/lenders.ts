@@ -1,4 +1,4 @@
-export const LAST_UPDATED = "2026-12-07";
+export const LAST_UPDATED = "2026-12-14";
 export const SITE_NAME = "BTC Loan Rates";
 
 export const SCENARIO = {
@@ -88,7 +88,7 @@ export interface Lender {
   summary: string;
 }
 
-const A = "2026-12-07";
+const A = "2026-12-14";
 
 export const lenders: Lender[] = [
   {
@@ -281,7 +281,7 @@ export const lenders: Lender[] = [
     termsLabel: "12-month term loan; a separate revolving line of credit is also offered (variable 11.25% APR as of this check)",
     termMonthsAvailable: [12],
     originationFeeLabel: "0%",
-    otherFees: "None of origination, early repayment, late payment, or liquidation fees, per Strike’s rate page. Volatility-proof term loans cap initial LTV at 40% and have higher published APRs than standard loans (under $250,000: 14.50% APR monthly or 14.90% APR at maturity; $250,000–$750,000: 14% / 14.75%; $750,000–$2,000,000: 13% / 13.50%; not offered at larger sizes). They are not used in the default ranking.",
+    otherFees: "None of origination, early repayment, late payment, or liquidation fees, per Strike’s rate page. As of 2026-12-14, Strike’s official rate page says currently only standard loans are available and volatility-proof loans are temporarily unavailable; the volatility-proof APR table is no longer published there. The previously published volatility-proof APRs (under $250,000: 14.50% APR monthly or 14.90% APR at maturity) were never used in the default ranking.",
     custodyShort: "Segregated, held by Strike Lending or a capital provider; no further rehypothecation",
     custodyDetail: "Strike says credit collateral is segregated from company funds and held in wallets or accounts by Strike Lending or one of its capital providers, and is never rehypothecated further, lent out, shorted, or transferred to any other third party. Quarterly agreed-upon procedures by FGMK LLC are published.",
     rehypothecation: "restricted",
