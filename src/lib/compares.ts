@@ -1,6 +1,6 @@
 import { lenders, type Lender } from "./lenders";
 
-export const SITE_URL = "https://btc-loan-rates.vercel.app";
+export const SITE_URL = "https://loans.pymtw.com";
 
 export interface ComparePair {
   slug: string;

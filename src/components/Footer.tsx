@@ -50,7 +50,7 @@ export function Footer() {
             PYMTW
           </a>{" "}
           project · Sibling of{" "}
-          <a href="https://stackcost-pink.vercel.app" className="hover:text-amber-400">
+          <a href="https://stackcost.pymtw.com" className="hover:text-amber-400">
             StackCost
           </a>
         </p>

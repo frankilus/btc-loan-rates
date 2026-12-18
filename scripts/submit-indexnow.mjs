@@ -9,7 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const HOST = process.env.INDEXNOW_HOST || "btc-loan-rates.vercel.app";
+const HOST = process.env.INDEXNOW_HOST || "loans.pymtw.com";
 const SITE = `https://${HOST}`;
 
 async function loadKey() {
