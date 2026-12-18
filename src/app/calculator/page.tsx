@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { Disclaimer } from "@/components/Disclaimer";
 import { SITE_URL } from "@/lib/compares";
 import { LAST_UPDATED, SCENARIO } from "@/lib/lenders";
@@ -14,13 +14,15 @@ export const metadata: Metadata = {
 
 export default function CalculatorPage() {
   return (
-    <article className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <Link href="/" className="text-sm text-amber-400 hover:underline">
-        ← Back to ranking
-      </Link>
-      <h1 className="mt-4 text-3xl font-semibold text-zinc-50">
-        Bitcoin-backed loan calculator
-      </h1>
+    <>
+    <header className="vista calc-intro"><div className="inner">
+      <p className="rubric">BTC Loan Rates · Calculator</p>
+      <h1>What could a loan <em>cost you?</em></h1>
+      <p className="deck">Enter the loan amount, term and the share of your collateral you want to borrow. Compare interest and required fees below.</p>
+    </div></header>
+    <article className="inner calculator">
+      <CalculatorClient />
+      <details className="notes"><summary>Assumptions and disclosures · Reviewed {LAST_UPDATED} (ET)</summary>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
         Set a loan amount, term, and starting LTV. Lenders that publish a matching rate are
         ranked by all-in cost (interest + mandatory fees). Lenders that cannot serve the
@@ -31,7 +33,9 @@ export default function CalculatorPage() {
       <div className="mt-6">
         <Disclaimer compact />
       </div>
-      <CalculatorClient />
+
+      </details>
     </article>
+    </>
   );
 }

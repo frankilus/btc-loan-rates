@@ -16,13 +16,13 @@ export default function CompareIndexPage() {
   return (
     <article className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <Link href="/" className="text-sm text-amber-400 hover:underline">
-        ← Back to ranking
+        ← Back to overview
       </Link>
       <h1 className="mt-4 text-3xl font-semibold text-zinc-50">Head-to-head comparisons</h1>
       <p className="mt-3 max-w-2xl text-sm text-zinc-400">
         {pairs.length} pair pages. Each one shows all-in cost at $10,000, $50,000 and
         $100,000 for a 12-month loan at 50% LTV, plus custody and liquidation side by side.
-        Reversed URLs (B vs A) redirect to the canonical A vs B page.
+
       </p>
       <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {pairs.map((p) => {

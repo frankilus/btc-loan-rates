@@ -11,7 +11,7 @@ export function RankingTable({
 }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-zinc-800">
-      <table className="w-full min-w-[980px] text-left text-sm">
+      <table className="ledger w-full min-w-[980px] text-left text-sm">
         <thead>
           <tr className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase tracking-wide text-zinc-400">
             <th className="px-4 py-3">#</th>
@@ -29,14 +29,14 @@ export function RankingTable({
         <tbody>
           {rows.map((r, i) => (
             <tr key={r.lender.id} className="border-b border-zinc-800/80 last:border-0 align-top text-zinc-200">
-              <td className="px-4 py-3 text-zinc-500">{r.cost.eligible ? i + 1 : "—"}</td>
-              <td className="px-4 py-3">
+              <td data-label="" className="px-4 py-3 text-zinc-500">{r.cost.eligible ? i + 1 : "—"}</td>
+              <td data-label="Lender" className="name-cell px-4 py-3">
                 <Link href={`/lenders/${r.lender.slug}`} className="font-medium text-zinc-100 hover:text-amber-400">
                   {r.lender.name}
                 </Link>
                 <div className="mt-0.5 text-xs text-zinc-500">{r.lender.productName}</div>
               </td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="First-year cost" className="total px-4 py-3 tabular-nums">
                 {r.cost.eligible ? (
                   <>
                     <div className="font-medium text-zinc-50">{formatUsd(r.cost.allInUsd)}</div>
@@ -51,7 +51,7 @@ export function RankingTable({
                   <span className="text-zinc-500">Not priced</span>
                 )}
               </td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="Published APR" className="px-4 py-3 tabular-nums">
                 {r.cost.publishedAprPct != null ? (
                   <>
                     {formatPctPoints(r.cost.publishedAprPct)}
@@ -63,7 +63,7 @@ export function RankingTable({
                   <span className="text-zinc-500">See notes</span>
                 )}
               </td>
-              <td className="px-4 py-3 tabular-nums text-zinc-300">
+              <td data-label="Interest + fees" className="px-4 py-3 tabular-nums text-zinc-300">
                 {r.cost.eligible ? (
                   <>
                     <div>Int. {formatUsd(r.cost.interestUsd)}</div>
@@ -77,17 +77,17 @@ export function RankingTable({
                 )}
               </td>
               {showCashReceived ? (
-                <td className="px-4 py-3 tabular-nums">
+                <td data-label="Cash received" className="px-4 py-3 tabular-nums">
                   {r.cost.eligible ? formatUsd(r.cost.cashReceived) : "—"}
                 </td>
               ) : null}
-              <td className="px-4 py-3 tabular-nums">{r.lender.maxLtvPct}%</td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="Max LTV" className="px-4 py-3 tabular-nums">{r.lender.maxLtvPct}%</td>
+              <td data-label="Liquidation LTV" className="px-4 py-3 tabular-nums">
                 {r.lender.liquidationLtvPct != null ? `${r.lender.liquidationLtvPct}%` : "Not published"}
                 <div className="text-xs capitalize text-zinc-500">{r.lender.liquidationType}</div>
               </td>
-              <td className="px-4 py-3 text-xs leading-relaxed text-zinc-400">{r.lender.custodyShort}</td>
-              <td className="px-4 py-3">
+              <td data-label="Custody and risk" className="wide px-4 py-3 text-xs leading-relaxed text-zinc-400">{r.lender.custodyShort}</td>
+              <td data-label="" className="px-4 py-3">
                 <Link href={`/lenders/${r.lender.slug}`} className="text-amber-400 hover:underline">
                   Lender page →
                 </Link>
@@ -107,7 +107,7 @@ export function IneligibleTable({
 }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-zinc-800">
-      <table className="w-full min-w-[720px] text-left text-sm">
+      <table className="ledger w-full min-w-[720px] text-left text-sm">
         <thead>
           <tr className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase tracking-wide text-zinc-400">
             <th className="px-4 py-3">Lender</th>

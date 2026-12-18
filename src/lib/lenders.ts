@@ -1,4 +1,4 @@
-export const LAST_UPDATED = "2026-12-14";
+export const LAST_UPDATED = "2026-12-18";
 export const SITE_NAME = "BTC Loan Rates";
 
 export const SCENARIO = {
@@ -182,6 +182,7 @@ export const lenders: Lender[] = [
     scenarioGroup: "fixed",
     eligibleAt10kNote: "Official representative example is a $10,000, 12-month, 50% LTV loan.",
     sources: [
+      { label: "Figure calculator and LTV pricing", url: "https://www.figure.com/crypto-backed-loan/crypto-loan-calculator/", accessed: "2026-12-18" },
       { label: "Crypto-backed loan product page", url: "https://www.figure.com/crypto-backed-loan/", accessed: A },
       { label: "Margin call and liquidation process (US threshold schedules)", url: "https://support.figuremarkets.com/hc/en-us/articles/49222810976531-CBL-Understanding-the-Margin-Call-Liquidation-Process", accessed: A },
     ],

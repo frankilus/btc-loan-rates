@@ -1,0 +1,110 @@
+/* Shared PYMTW identity and header geometry across the parent, Bitcoin and tools. */
+.pymtw-brand.pymtw-brand {
+  display:inline-flex; flex-direction:row; align-items:center; justify-content:flex-start;
+  gap:10px; flex-shrink:0; margin:0; padding:0; border:0; height:44px;
+  font:700 22px/1.05 Arial,Helvetica,sans-serif; letter-spacing:.04em;
+  color:#1b1f1d; text-decoration:none; background:none;
+  -webkit-text-fill-color:currentColor;
+}
+.pymtw-brand .pymtw-brand-icon { display:block; width:36px; height:36px; max-width:none; flex:none; }
+.pymtw-brand.pymtw-brand .pymtw-brand-words { display:grid; gap:3px; text-align:left; white-space:nowrap; }
+.pymtw-brand .pymtw-brand-name { display:block; font:700 22px/1.05 Arial,Helvetica,sans-serif; color:#1b1f1d; letter-spacing:.04em; -webkit-text-fill-color:currentColor; }
+.pymtw-brand .pymtw-brand-tagline { display:block; font:500 12px/1.35 Arial,Helvetica,sans-serif; color:#4a524e; letter-spacing:0; -webkit-text-fill-color:currentColor; }
+header.shell.header, .header > .header-inner, .nav-container, .bk-nav-inner, .pb-nav-inner,
+body > nav > .wrap:has(> .pymtw-brand) {
+  box-sizing:border-box; width:100%; max-width:1208px; margin-inline:auto;
+  padding:0 24px; height:76px; min-height:76px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.navbar, .navbar.scrolled, body.pymtw-page .navbar, body.pymtw-page .navbar.scrolled,
+.bk-nav, .pb-nav { padding-block:0; }
+body.pymtw-page #site-header, body.bitcoin-with-price #site-header, .navbar { top:0; }
+/* Put the price strip below the common logo row instead of shifting the brand. */
+.btc-price-bar { top:76px; }
+.bitcoin-with-price .trust-bar { margin-top:38px; }
+.header .nav { top:76px; }
+@media(max-width:768px) {
+  header.shell.header, .header > .header-inner, .nav-container, .bk-nav-inner, .pb-nav-inner,
+  body > nav > .wrap:has(> .pymtw-brand) { height:68px; min-height:68px; }
+  .btc-price-bar { top:68px; }
+  .header .nav { top:68px; }
+  body > nav > .wrap:has(> .pymtw-brand) { flex-wrap:nowrap; gap:12px; }
+  body > nav > .wrap > .nav-links { gap:10px; font-size:12px; }
+  .brand-note { max-width:140px; text-align:right; }
+}
+/* Keep the alignment independent of older custom scrollbar and touch-target rules. */
+html { scrollbar-gutter:stable; }
+:not(html, body)::-webkit-scrollbar { width:15px; }
+.pymtw-brand.pymtw-brand { min-height:44px; }
+header.shell.header { height:77px; min-height:77px; }
+@media(max-width:768px) {
+  header.shell.header { height:69px; min-height:69px; }
+}
+@media(max-width:768px) {
+  /* Bitcoin's section links get their own row; the brand stays in the common first row. */
+  header.shell.header:has(> nav) {
+    display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:68px auto;
+    height:auto; min-height:69px; gap:0; justify-items:start;
+  }
+  header.shell.header > nav { padding-bottom:12px; }
+  .bitcoin-with-price .trust-bar { margin-top:34px; }
+}
+@media(max-width:400px) {
+  .header > .header-inner { gap:12px; }
+  .header-right { gap:12px; }
+  .header .private { font-size:0; gap:0; }
+}
+/* Keep both checklist navigation links readable beside the full brand on phones. */
+@media(max-width:360px) {
+  body > nav > .wrap:has(> .nav-links) {
+    height:auto; min-height:112px; padding-block:12px; align-items:flex-start;
+  }
+  body > nav > .wrap > .nav-links {
+    flex-direction:column; align-items:flex-end; flex-shrink:0; gap:0;
+  }
+  body > nav > .wrap > .nav-links > a { white-space:nowrap; min-height:44px; display:flex; align-items:center; }
+  .site-header > .container { width:calc(100% - 48px); }
+}
+/* The parent homepage shares the same first-row logo baseline. */
+.site-header { padding-top:14px; }
+@media(max-width:768px) { .site-header { padding-top:12px; } }
+
+/* Match the homepage wordmark. Keep footer and product branding separate. */
+@font-face{font-family:PYWordmark;src:url('/assets/fonts/dm-sans-latin.woff2') format('woff2');font-display:swap}
+:is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){
+  color:#123e34;gap:9px;font:730 21px/1.06 PYWordmark,Arial,sans-serif;
+  letter-spacing:-.045em;text-transform:none;text-align:left;white-space:normal;
+}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-name{display:none}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-tagline{
+  display:block;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;white-space:normal
+}
+:is(header,nav,#site-header) .pymtw-brand.pymtw-brand .pymtw-brand-words{
+  display:block;white-space:normal;min-width:0
+}
+:is(header,nav,#site-header) .pymtw-brand .pymtw-brand-icon{width:35px;height:auto;border-radius:10px}
+@media(min-width:1001px) and (max-width:1240px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:17px}
+  .pytop .pyrow{padding-inline:16px;gap:10px}
+  .pytop .pyrow .pylinks{gap:clamp(10px,1.25vw,16px)}
+  .pytop .pyrow .pylinks a{font-size:14px}
+  .pytop .pyrow .pylinks a.pycontact{padding-inline:10px}
+}
+@media(max-width:740px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:16px;line-height:1.04;max-width:47%;gap:6px}
+  :is(header,nav,#site-header) .pymtw-brand .pymtw-brand-icon{width:28px;border-radius:8px}
+}
+@media(max-width:365px){
+  :is(header,nav,#site-header) a.pymtw-brand.pymtw-brand:has(.pymtw-brand-words){font-size:14px}
+}
+@media(min-width:1241px){
+  .pytop .pyrow .pylinks{gap:18px}
+}
+@media(min-width:1001px) and (max-width:1080px){
+  body .pytop .pyrow .pylinks{gap:8px}
+  body .pytop .pyrow .pylinks .pycontact{padding-inline:7px}
+}
+@media(max-width:740px){
+  :is(header,nav,#site-header) .pymtw-brand,
+  :is(header,nav,#site-header) .pymtw-brand .pymtw-brand-tagline{text-wrap:balance}
+}

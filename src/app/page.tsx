@@ -1,3 +1,4 @@
+import { formatUsd } from "@/lib/calc";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
@@ -58,27 +59,36 @@ export default function HomePage() {
       }).find((r) => r.lender.id === lender.id)!.cost,
     }));
   const samplePairs = getAllComparePairs().slice(0, 9);
-  const cheapest = fixed[0];
-  const priciest = fixed[fixed.length - 1];
+  const verified = fixed.filter(row => row.cost.confidence === "verified");
+  const cheapest = verified[0];
+  const priciest = verified[verified.length - 1];
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-zinc-800">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.12),_transparent_55%)]"
-        />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-amber-500/90">
-            US Bitcoin-backed loans · All-in cost
-          </p>
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
-            The true all-in cost of a Bitcoin-backed loan
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-zinc-300 sm:text-xl">
-            APR plus origination and other mandatory fees, ranked on a transparent{" "}
-            {SCENARIO.label} — with custody and liquidation risk in the same table.
-          </p>
+      <section className="vista">
+        <div className="inner">
+          <p className="rubric">U.S. loan comparison</p>
+          <h1>Borrowing against <em>your bitcoin.</em></h1>
+          <p className="deck">Compare interest, fees and the risk of a forced sale before you pledge bitcoin as collateral.</p>
+          <div className="actions">
+            <Link href="/calculator">Calculate loan costs <span aria-hidden="true">→</span></Link>
+            <a href="#ranking">Compare lenders</a>
+          </div>
+          <p className="review">Rates reviewed {LAST_UPDATED} (ET) · Educational estimates</p>
+        </div>
+      </section>
+      <section className="example">
+        <div className="inner">
+          <div><p className="rubric">Example</p><h2>A $10,000 loan over 12 months</h2><p>Verified fixed-rate costs at 50% loan-to-value. That means borrowing half the value of your bitcoin.</p></div>
+          {cheapest && priciest && <dl>
+            <div><dt>Lowest cost</dt><dd>{formatUsd(cheapest.cost.allInUsd)}</dd></div>
+            <div><dt>Highest cost</dt><dd>{formatUsd(priciest.cost.allInUsd)}</dd></div>
+            <div><dt>Difference</dt><dd>{formatUsd(priciest.cost.allInUsd - cheapest.cost.allInUsd)}</dd></div>
+          </dl>}
+        </div>
+      </section>
+      <div className="inner notes">
+        <details><summary>How this example works and what to check</summary>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500">
             Headline “from” rates often apply to a different loan size, LTV, or payment
             schedule than the one you need. We use each lender’s official published schedule,
@@ -86,7 +96,7 @@ export default function HomePage() {
           </p>
           {cheapest && priciest ? (
             <p className="mt-4 max-w-2xl text-sm text-zinc-300">
-              Among published fixed-rate products available at this size,{" "}
+              Excluding estimates, the total cost with{" "}
               <Link href={`/lenders/${cheapest.lender.slug}`} className="text-amber-400 hover:underline">
                 {cheapest.lender.name}
               </Link>{" "}
@@ -96,75 +106,15 @@ export default function HomePage() {
               same ${SCENARIO.principalUsd.toLocaleString("en-US")} loan.
             </p>
           ) : null}
-          <p className="mt-6 text-xs text-zinc-600">
-            Rate data last reviewed {LAST_UPDATED} (America/New_York). Not financial advice.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#ranking"
-              className="rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400"
-            >
-              View ranking
-            </a>
-            <Link
-              href="/calculator"
-              className="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-500"
-            >
-              Calculator
-            </Link>
-            <Link
-              href="/compare"
-              className="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-500"
-            >
-              Head-to-head
-            </Link>
-            <Link
-              href="/methodology"
-              className="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-500"
-            >
-              How we calculate
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        <h2 className="sr-only">Explore BTC Loan Rates</h2>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {hubs.map((h) => (
-            <li key={h.href}>
-              <Link
-                href={h.href}
-                className="block h-full rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 transition hover:border-amber-500/40"
-              >
-                <span className="font-medium text-zinc-100">{h.title} →</span>
-                <span className="mt-1 block text-sm text-zinc-500">{h.body}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm text-zinc-500">
-          Lender pages:{" "}
-          {lenders.map((l, i) => (
-            <span key={l.id}>
-              {i > 0 && " · "}
-              <Link href={`/lenders/${l.slug}`} className="text-amber-400 hover:underline">
-                {l.name}
-              </Link>
-            </span>
-          ))}
-        </p>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <Disclaimer />
-      </section>
+          <div className="mt-4"><Disclaimer /></div>
+        </details>
+      </div>
 
       <section id="ranking" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-semibold text-zinc-50">
-              Fixed-rate ranking: {SCENARIO.label}
+              Compare fixed-rate loans
             </h2>
             <p className="mt-1 max-w-2xl text-sm text-zinc-500">
               All-in is first-year interest plus mandatory origination or capital charges.
@@ -210,6 +160,34 @@ export default function HomePage() {
 
       <section id="liquidation" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <LiquidationExplainer />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="mb-6 text-2xl">Explore BTC Loan Rates</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {hubs.map((h) => (
+            <li key={h.href}>
+              <Link
+                href={h.href}
+                className="block h-full rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 transition hover:border-amber-500/40"
+              >
+                <span className="font-medium text-zinc-100">{h.title} →</span>
+                <span className="mt-1 block text-sm text-zinc-500">{h.body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-zinc-500">
+          Lender pages:{" "}
+          {lenders.map((l, i) => (
+            <span key={l.id}>
+              {i > 0 && " · "}
+              <Link href={`/lenders/${l.slug}`} className="text-amber-400 hover:underline">
+                {l.name}
+              </Link>
+            </span>
+          ))}
+        </p>
       </section>
 
       <section className="border-y border-zinc-800 bg-zinc-900/20">

@@ -156,7 +156,7 @@ function ResultTable({
 }) {
   return (
     <div className="mt-4 overflow-x-auto rounded-xl border border-zinc-800">
-      <table className="w-full min-w-[800px] text-left text-sm">
+      <table className="ledger w-full min-w-[800px] text-left text-sm">
         <thead>
           <tr className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase tracking-wide text-zinc-400">
             <th className="px-4 py-3">#</th>
@@ -172,8 +172,8 @@ function ResultTable({
         <tbody>
           {rows.map((r, i) => (
             <tr key={r.lender.id} className="border-b border-zinc-800/80 last:border-0 text-zinc-200">
-              <td className="px-4 py-3 text-zinc-500">{i + 1}</td>
-              <td className="px-4 py-3 font-medium">
+              <td data-label="" className="px-4 py-3 text-zinc-500">{i + 1}</td>
+              <td data-label="Lender" className="name-cell px-4 py-3 font-medium">
                 {r.lender.name}
                 {r.cost.confidence === "estimate" ? (
                   <div className="text-[10px] font-medium uppercase tracking-wide text-amber-400">
@@ -181,16 +181,16 @@ function ResultTable({
                   </div>
                 ) : null}
               </td>
-              <td className="px-4 py-3 tabular-nums">{formatUsd(r.cost.interestUsd)}</td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="Interest" className="px-4 py-3 tabular-nums">{formatUsd(r.cost.interestUsd)}</td>
+              <td data-label="Fees" className="px-4 py-3 tabular-nums">
                 {formatUsd(r.cost.feeUsd + r.cost.otherUsd)}
               </td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="Total cost" className="total px-4 py-3 tabular-nums">
                 {formatUsd(r.cost.allInUsd)}
                 <div className="text-xs text-zinc-500">{formatPct(r.cost.allInPct)}</div>
               </td>
-              <td className="px-4 py-3 tabular-nums">{formatUsd(r.cost.cashReceived)}</td>
-              <td className="px-4 py-3 tabular-nums">
+              <td data-label="Cash received" className="px-4 py-3 tabular-nums">{formatUsd(r.cost.cashReceived)}</td>
+              <td data-label="APR / rate" className="px-4 py-3 tabular-nums">
                 {r.cost.publishedAprPct != null
                   ? `${formatPctPoints(r.cost.publishedAprPct)} APR`
                   : `${formatPctPoints(r.cost.interestPct)} interest`}
@@ -198,7 +198,7 @@ function ResultTable({
                   <div className="text-xs text-zinc-500">{r.cost.tier.label}</div>
                 ) : null}
               </td>
-              <td className="px-4 py-3">
+              <td data-label="" className="px-4 py-3">
                 <a href={`/lenders/${r.lender.slug}`} className="text-amber-400 hover:underline">
                   Lender page →
                 </a>
