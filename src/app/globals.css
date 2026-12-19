@@ -193,3 +193,5 @@ main .overflow-x-auto{overscroll-behavior-inline:contain}
  .tool-strip nav{padding-inline:10px;gap:6px}
  .tool-tabs{font-size:12px;gap:9px}
 }
+
+.ny-check{background:#eff4eb;color:#143e33;font:15px/1.5 inherit;padding:12px max(5%,calc((100% - 1100px)/2));font-size:15px;line-height:1.5}.ny-check summary{cursor:pointer;font-weight:600}.ny-check summary span,.ny-check a{color:#8d430b;text-decoration:underline;text-underline-offset:3px}.ny-check p{margin:10px 0;max-width:72ch}.ny-status{display:block;font-size:12px;font-weight:600;color:#784416;white-space:normal;line-height:1.4;margin-top:4px}

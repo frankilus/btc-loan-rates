@@ -34,7 +34,7 @@ export function RankingTable({
                 <Link href={`/lenders/${r.lender.slug}`} className="font-medium text-zinc-100 hover:text-amber-400">
                   {r.lender.name}
                 </Link>
-                <div className="mt-0.5 text-xs text-zinc-500">{r.lender.productName}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">{r.lender.productName}</div><small className="ny-status">NY · {r.lender.name==="Unchained"?"Unavailable":r.lender.name==="Coinbase"?"BTC listed · check terms":"Check with lender"}</small>
               </td>
               <td data-label="First-year cost" className="total px-4 py-3 tabular-nums">
                 {r.cost.eligible ? (
@@ -124,7 +124,7 @@ export function IneligibleTable({
                 <Link href={`/lenders/${r.lender.slug}`} className="font-medium text-zinc-100 hover:text-amber-400">
                   {r.lender.name}
                 </Link>
-                <div className="mt-0.5 text-xs text-zinc-500">{r.lender.productName}</div>
+                <div className="mt-0.5 text-xs text-zinc-500">{r.lender.productName}</div><small className="ny-status">NY · {r.lender.name==="Unchained"?"Unavailable":r.lender.name==="Coinbase"?"BTC listed · check terms":"Check with lender"}</small>
               </td>
               <td className="px-4 py-3">{r.lender.aprRangeLabel}</td>
               <td className="px-4 py-3 text-zinc-400">{r.lender.eligibleAt10kNote || r.cost.ineligibleReason}</td>

@@ -107,7 +107,7 @@ export function CalculatorClient() {
       {valid && verified.length > 0 && (
         <>
           <p className="mt-6 text-base text-zinc-300">
-            Cheapest published fixed figure:{" "}
+            Lowest published fixed figure before state eligibility checks:{" "}
             <strong className="text-amber-400">{verified[0].lender.name}</strong> at{" "}
             {formatUsd(verified[0].cost.allInUsd)} ({formatPct(verified[0].cost.allInPct)}).
             {verified.length > 1 ? (
@@ -135,7 +135,7 @@ export function CalculatorClient() {
             {ineligible.map((r) => (
               <li key={r.lender.id} className="px-4 py-3 text-sm">
                 <a href={`/lenders/${r.lender.slug}`} className="font-medium text-zinc-100 hover:text-amber-400">
-                  {r.lender.name}
+                  {r.lender.name}<small className="ny-status">NY · {r.lender.name==="Unchained"?"Unavailable":r.lender.name==="Coinbase"?"BTC listed · check terms":"Check with lender"}</small>
                 </a>
                 <span className="mt-1 block text-zinc-500">
                   {r.cost.ineligibleReason ?? r.lender.eligibleAt10kNote}
@@ -174,7 +174,7 @@ function ResultTable({
             <tr key={r.lender.id} className="border-b border-zinc-800/80 last:border-0 text-zinc-200">
               <td data-label="" className="px-4 py-3 text-zinc-500">{i + 1}</td>
               <td data-label="Lender" className="name-cell px-4 py-3 font-medium">
-                {r.lender.name}
+                {r.lender.name}<small className="ny-status">NY · {r.lender.name==="Unchained"?"Unavailable":r.lender.name==="Coinbase"?"BTC listed · check terms":"Check with lender"}</small>
                 {r.cost.confidence === "estimate" ? (
                   <div className="text-[10px] font-medium uppercase tracking-wide text-amber-400">
                     Estimate

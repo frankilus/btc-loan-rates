@@ -438,7 +438,7 @@ export const lenders: Lender[] = [
     custodyDetail: "BTC is converted to Coinbase Wrapped BTC (cbBTC) and transferred on-chain into a Morpho smart contract on Base as collateral. Coinbase provides the interface; loans are sourced on the Morpho protocol. This introduces wrapping, smart-contract, and oracle risk that custodial loans do not have.",
     rehypothecation: "defi-collateral",
     rehypothecationDetail: "Collateral sits in a Morpho market smart contract rather than with a named qualified custodian. Morpho’s general design does not lend collateral to other borrowers by default, but this is a protocol mechanism, not a Coinbase custody promise, and was not independently re-verified against Morpho docs in every market Coinbase uses.",
-    usAvailability: "Available in the United States excluding New York, with limited access in the UK or Canada per Coinbase Help. Moving to an ineligible location may affect an existing loan.",
+    usAvailability: "Coinbase lists BTC collateral for eligible customers in New York and other US states, with limited access in the UK or Canada per Coinbase Help. Moving to an ineligible location may affect an existing loan.",
     kyc: "Verified Coinbase customer required.",
     eligibleAt10k: true,
     scenarioGroup: "variable-or-marketplace",
@@ -456,7 +456,7 @@ export const lenders: Lender[] = [
       "Which exact Morpho markets Coinbase routes to is not fully disclosed.",
       "The liquidation penalty percentage is not currently published on the official product page or Help collateral page.",
     ],
-    summary: "A USDC loan against wrapped bitcoin (cbBTC) on Morpho, with a variable market rate advertised from 5.1%, a 2% processing fee on the first $250,000 added to your debt, and automatic liquidation at 86% LTV plus a penalty fee whose percentage is not currently published on official Coinbase pages. Available in the US except New York. Because the rate floats and a platform fee may apply, 12-month all-in is an estimate only.",
+    summary: "A USDC loan against wrapped bitcoin (cbBTC) on Morpho, with a variable market rate advertised from 5.1%, a 2% processing fee on the first $250,000 added to your debt, and automatic liquidation at 86% LTV plus a penalty fee whose percentage is not currently published on official Coinbase pages. Check state and account eligibility. Because the rate floats and a platform fee may apply, 12-month all-in is an estimate only.",
   },
   {
     id: "firefish",
