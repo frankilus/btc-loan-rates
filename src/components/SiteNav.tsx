@@ -2,26 +2,94 @@
 import Image from "next/image";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
 const tabs = [["/", "Overview"], ["/calculator", "Calculator"], ["/compare", "Compare"], ["/lenders", "Lenders"], ["/rate-changes", "Rate changes"], ["/methodology", "Methodology"]];
+
+function GlobalNavigation() {
+  const [panel, setPanel] = useState<"menu" | "more" | null>(null);
+  const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+  const first = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!panel) return;
+    const area = panel === "more" ? more.current?.parentElement : header.current;
+    const trigger = panel === "more" ? more.current : menu.current;
+    const close = () => setPanel(null);
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !area?.contains(event.target)) close();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      trigger?.focus();
+    };
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) close(); };
+    const narrow = window.matchMedia("(max-width:895px)");
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    narrow.addEventListener("change", close);
+    window.addEventListener("pageshow", restore);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      narrow.removeEventListener("change", close);
+      window.removeEventListener("pageshow", restore);
+    };
+  }, [panel]);
+
+  return (
+    <header className="pytop" ref={header}>
+      <div className={panel === "menu" ? "brand-line open" : "brand-line"}>
+        <a className="brand-name" href="https://pymtw.com/" aria-label="Put Your Money to Work home">
+          <Image unoptimized src="/assets/brand/pymtw-icon.svg" width={36} height={36} alt="" />
+          <span>Put Your <span>Money to Work</span></span>
+        </a>
+        <a className="brand-dashboard my-mobile" href="https://app.pymtw.com/dashboard/">Dashboard</a>
+        <button
+          ref={menu} className="show-menu pymenu" type="button" aria-label="Menu"
+          aria-controls="py-links" aria-expanded={panel === "menu"}
+          onClick={e => {
+            if (panel === "menu") return setPanel(null);
+            setPanel("menu");
+            if (!e.detail) requestAnimationFrame(() => first.current?.focus());
+          }}>
+          <span>Menu</span><i aria-hidden="true" />
+        </button>
+        <nav className="pylinks" id="py-links" aria-label="Main navigation">
+          <a ref={first} href="https://pymtw.com/tools/">Money Tools</a>
+          <a href="https://pymtw.com/build-wealth/">Build Wealth</a>
+          <a href="https://pymtw.com/bitcoin/">Bitcoin</a>
+          <div className="more-wrap">
+            <button
+              ref={more} type="button" className="show-more" aria-expanded={panel === "more"}
+              aria-controls="more-links" onClick={() => setPanel(panel === "more" ? null : "more")}>
+              More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+            </button>
+            <div id="more-links">
+              <a href="https://app.pymtw.com/tools/family-binder/">Family Binder</a>
+              <a href="https://pymtw.com/brief/">Daily Brief</a>
+              <a href="https://pymtw.com/#newsletters">Newsletter</a>
+              <a href="https://pymtw.com/business/">For Business</a>
+              <a href="https://pymtw.com/about.html">About Frank</a>
+            </div>
+          </div>
+          <a href="https://app.pymtw.com/dashboard/" className="brand-dashboard plan-return">My Dashboard</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+
 export function SiteNav(){
- const [menu,setMenu]=useState(false);
  const path=usePathname();
  return <>
  <a className="skip" href="#main">Skip to content</a>
- <header className="pytop" onKeyDown={e=>{if(e.key==="Escape")setMenu(false)}}><div className="pyrow"><a className="pymtw-brand" href="https://pymtw.com/" aria-label="PYMTW home — Put Your Money to Work"><Image unoptimized className="pymtw-brand-icon" src="/assets/brand/pymtw-icon.svg" width="36" height="36" alt="" aria-hidden="true"/>Put Your Money to Work</a>
-<a className="my-mobile" href="https://app.pymtw.com/my/" aria-label="My Account"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></svg>My Account</a><button className="pymenu ready" onClick={()=>setMenu(!menu)} type="button" aria-controls="py-links" aria-expanded={menu}>Menu</button>
-<nav className="pylinks" id="py-links" aria-label="Main navigation">
-<a href="https://pymtw.com/tools/">Money Tools</a>
-<a href="https://pymtw.com/bitcoin/">Bitcoin</a>
-<a href="https://app.pymtw.com/tools/family-binder/">Family Binder</a>
-<a href="https://pymtw.com/brief/">Daily Brief</a>
-<a href="https://pymtw.com/business/">For Business</a>
-<a href="https://pymtw.com/#newsletters">Newsletter</a>
-<a className="pyextra" href="https://pymtw.com/about.html">About Frank</a>
-<a className="my-pymtw" id="resume" href="https://app.pymtw.com/my/" aria-label="My Account"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></svg>My Account</a>
-<a className="pycontact" href="https://pymtw.com/programs.html">Work with Frank</a>
-</nav></div></header>
+ <GlobalNavigation />
  <div className="tool-strip">
  <nav aria-label="BTC Loan Rates">
  <Link className="tool-name" href="/" aria-current={path==="/"? "page":undefined}>BTC Loan Rates</Link>
