@@ -48,7 +48,7 @@ function GlobalNavigation() {
           <Image unoptimized src="/assets/brand/pymtw-icon.svg" width={36} height={36} alt="" />
           <span>Put Your <span>Money to Work</span></span>
         </a>
-        <a className="brand-dashboard my-mobile" href="https://app.pymtw.com/dashboard/">Dashboard</a>
+        <a className="brand-dashboard my-mobile" href="https://app.pymtw.com/dashboard/">My Dashboard</a>
         <button
           ref={menu} className="show-menu pymenu" type="button" aria-label="Menu"
           aria-controls="py-links" aria-expanded={panel === "menu"}
