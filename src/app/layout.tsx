@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
         <SiteNav />
         <main id="main"><details className="ny-check"><summary>Comparing from New York? <span>Check availability</span></summary><p>US comparisons show estimated costs. A low cost does not establish eligibility or guarantee a quote.</p><p><a href="https://help.unchained.com/is-my-state-eligible-for-a-loan">Unchained</a> excludes New York. <a href="https://help.coinbase.com/en/coinbase/trading-and-funding/loan/loan-intro">Coinbase</a> lists BTC collateral for eligible NY customers. Individual access and terms can vary. Other providers marked “Check” have no confirmed status here.</p><p><b>Ask the provider</b> · Is this loan available for my purpose and state? Ask about minimums, collateral control, liquidation thresholds and the total repayment in dollars.</p><small>Eligibility notes reviewed December 18, 2026 · <a href="https://www.dfs.ny.gov/virtual_currency_businesses">NY DFS resources</a></small></details>{children}</main>
         <Footer />
+        <Script src="/assets/brand/feedback-tab.js?v=3d5e919083ed" strategy="afterInteractive" />
       </body>
     </html>
   );
